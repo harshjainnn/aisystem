@@ -1,0 +1,21 @@
+{
+  "name": "lead-capture-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ExpressJS backend for AI lead capture system",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "groq-sdk": "^0.37.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
+

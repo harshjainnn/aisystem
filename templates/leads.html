@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Leads</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 32px;
+        }
+        
+        .header-actions {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .leads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .lead-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lead-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .lead-info {
+            margin-bottom: 8px;
+            color: #666;
+        }
+        
+        .lead-info strong {
+            color: #333;
+        }
+        
+        .intent-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .intent-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .intent-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .intent-low {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-needs-followup {
+            background: #fecaca;
+            color: #991b1b;
+        }
+        
+        .status-scheduled {
+            background: #fed7aa;
+            color: #92400e;
+        }
+        
+        .status-responded {
+            background: #bbf7d0;
+            color: #166534;
+        }
+        
+        .message-box {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Leads Dashboard</h1>
+        
+        <div class="header-actions">
+            <a href="/" class="btn">➕ Submit New Lead</a>
+            <button onclick="loadLeads()" class="btn">🔄 Refresh</button>
+        </div>
+        
+        <div id="leadsContainer" class="leads-grid">
+            <div class="empty-state">
+                <p>Loading leads...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function getIntentClass(intent) {
+            if (intent.includes('High')) return 'intent-high';
+            if (intent.includes('Medium')) return 'intent-medium';
+            return 'intent-low';
+        }
+        
+        function getStatusClass(status) {
+            if (status.includes('Follow-up')) return 'status-needs-followup';
+            if (status.includes('Scheduled')) return 'status-scheduled';
+            return 'status-responded';
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString();
+        }
+        
+        async function loadLeads() {
+            try {
+                const response = await fetch('/leads');
+                const leads = await response.json();
+                
+                const container = document.getElementById('leadsContainer');
+                
+                if (leads.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><h2>No leads yet</h2><p>Submit your first lead using the form!</p></div>';
+                    return;
+                }
+                
+                container.innerHTML = leads.map(lead => `
+                    <div class="lead-card">
+                        <h3>${lead.name}</h3>
+                        <div class="lead-info"><strong>Email:</strong> ${lead.email}</div>
+                        <div class="lead-info"><strong>Product:</strong> ${lead.product_interest}</div>
+                        <div class="lead-info"><strong>Submitted:</strong> ${formatDate(lead.created_at)}</div>
+                        <div class="message-box">"${lead.message}"</div>
+                        <div>
+                            <span class="intent-badge ${getIntentClass(lead.intent)}">${lead.intent}</span>
+                            <span class="status-badge ${getStatusClass(lead.status)}">${lead.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading leads:', error);
+                document.getElementById('leadsContainer').innerHTML = 
+                    '<div class="empty-state"><p>Error loading leads. Please try again.</p></div>';
+            }
+        }
+        
+        loadLeads();
+    </script>
+</body>
+</html>
+
+

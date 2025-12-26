@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "name": "harsh jain",
+    "email": "hjain4815@gmail.com",
+    "phone": "8851284691",
+    "product_interest": "Material A",
+    "message": "are there 500 goods available ",
+    "intent": "medium",
+    "category": "product_info",
+    "urgency": "follow_up",
+    "score": 40,
+    "recommended_action": "email",
+    "status": "rejected",
+    "created_at": "2025-12-24T16:01:39.652Z",
+    "activity_timeline": [
+      {
+        "event": "Action rejected",
+        "details": "AI recommended action rejected: email",
+        "timestamp": "2025-12-24T16:14:33.283Z"
+      },
+      {
+        "event": "Marked as contacted",
+        "details": "Lead has been contacted by sales team",
+        "timestamp": "2025-12-24T16:14:48.303Z"
+      },
+      {
+        "event": "Action rejected",
+        "details": "AI recommended action rejected: email",
+        "timestamp": "2025-12-24T16:15:30.835Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "harsh jain",
+    "email": "hjain4815@gmail.com",
+    "phone": "8851284691",
+    "product_interest": "Material B",
+    "message": "is there any better quality products?",
+    "intent": "medium",
+    "category": "product_info",
+    "urgency": "follow_up",
+    "score": 40,
+    "recommended_action": "email",
+    "ai_reasoning": "The customer is interested in Material B but lacks information, indicating a medium intent and follow-up urgency.",
+    "status": "contacted",
+    "automation_log": [
+      {
+        "action": "email",
+        "executed_at": "2025-12-24T16:12:14.865Z",
+        "status": "success",
+        "message": "Follow-up email sent"
+      }
+    ],
+    "activity_timeline": [
+      {
+        "event": "Lead submitted",
+        "details": "New inquiry received from customer"
+      },
+      {
+        "event": "AI categorized",
+        "details": "Intent: medium, Urgency: follow_up, Score: 40"
+      },
+      {
+        "event": "Action approved",
+        "details": "AI recommended action approved: Follow-up email sent",
+        "timestamp": "2025-12-24T16:12:14.868Z"
+      },
+      {
+        "event": "Automation executed",
+        "details": "Follow-up email sent",
+        "timestamp": "2025-12-24T16:12:14.870Z"
+      },
+      {
+        "event": "Marked as contacted",
+        "details": "Lead has been contacted by sales team",
+        "timestamp": "2025-12-24T16:14:45.850Z"
+      },
+      {
+        "event": "Marked as contacted",
+        "details": "Lead has been contacted by sales team",
+        "timestamp": "2025-12-24T16:14:47.050Z"
+      }
+    ],
+    "created_at": "2025-12-24T16:11:44.975Z"
+  }
+]
